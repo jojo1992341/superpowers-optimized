@@ -5,7 +5,7 @@
 Qwen Code natively supports Claude Code Marketplace plugins:
 
 ```bash
-qwen extensions install REPOZY/superpowers-optimized
+qwen extensions install jojo1992341/superpowers-optimized
 ```
 
 Restart Qwen Code. Done.
