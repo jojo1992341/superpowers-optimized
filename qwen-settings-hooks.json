@@ -1,0 +1,64 @@
+{
+  "_comment": "Merge the 'experimental' and 'hooks' blocks into your ~/.qwen/settings.json. Remove this _comment line. Launch Qwen Code with --experimental-hooks for hooks to fire.",
+  "experimental": {
+    "skills": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "superpowers-session-start",
+            "command": "if [ -f \"$HOME/.qwen/superpowers-optimized/hooks/session-start\" ]; then \"$HOME/.qwen/superpowers-optimized/hooks/session-start\"; fi"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "bash",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "superpowers-block-dangerous",
+            "command": "node \"$HOME/.qwen/superpowers-optimized/hooks/safety/block-dangerous-commands.js\""
+          }
+        ]
+      },
+      {
+        "matcher": "read_file|edit|write_file|bash",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "superpowers-protect-secrets",
+            "command": "node \"$HOME/.qwen/superpowers-optimized/hooks/safety/protect-secrets.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "superpowers-track-edits",
+            "command": "node \"$HOME/.qwen/superpowers-optimized/hooks/track-edits.js\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "superpowers-stop-reminders",
+            "command": "node \"$HOME/.qwen/superpowers-optimized/hooks/stop-reminders.js\""
+          }
+        ]
+      }
+    ]
+  }
+}
