@@ -501,7 +501,7 @@ Or manually: `git pull` in your local clone of the repository.
 
 **Install (recommended)** — Qwen Code natively supports Claude Code Marketplace plugins:
 ```bash
-qwen extensions install REPOZY/superpowers-optimized
+qwen extensions install jojo1992341/superpowers-optimized
 ```
 
 **Install (manual)** — tell the agent:
