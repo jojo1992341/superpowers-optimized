@@ -22,7 +22,7 @@ Restart Qwen Code. Done.
 ### 1. Clone
 
 ```bash
-git clone https://github.com/REPOZY/superpowers-optimized.git ~/.qwen/superpowers-optimized
+git clone https://github.com/jojo1992341/superpowers-optimized.git ~/.qwen/superpowers-optimized
 ```
 
 ### 2. Create the skills symlink
